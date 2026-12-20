@@ -1,51 +1,28 @@
 class Solution {
     public int romanToInt(String s) {
+        Map<Character, Integer> map = new HashMap<>();
+
+        map.put('I', 1);
+        map.put('V', 5);
+        map.put('X', 10);
+        map.put('L', 50);
+        map.put('C', 100);
+        map.put('D', 500);
+        map.put('M', 1000);
+
         int result = 0;
-        int start = 0;
-        Map<String, Integer> roman = initRomanTable();
 
-        while (start < s.length()) {
-            int nowValue = roman.get(s.substring(start, start + 1));
+        for (int i = 0; i < s.length(); i++) {
+            int current = map.get(s.charAt(i));
 
-            if (!(start == s.length() - 1)) {
-                int nextValue = roman.get(s.substring(start + 1, start + 2));
-
-                if (nowValue == 1) {
-                    if ((nextValue == 5) || (nextValue == 10)) {
-                        nowValue = nextValue - nowValue;
-                        start++;
-                    }
-                } else if (nowValue == 10) {
-                    if ((nextValue == 50) || (nextValue == 100)) {
-                        nowValue = nextValue - nowValue;
-                        start++;
-                    }
-                } else if (nowValue == 100) {
-                    if ((nextValue == 500) || (nextValue == 1000)) {
-                        nowValue = nextValue - nowValue;
-                        start++;
-                    }
-                }
+            if (i + 1 < s.length() &&
+                current < map.get(s.charAt(i + 1))) {
+                result -= current;
+            } else {
+                result += current;
             }
-
-            result += nowValue;
-            start++;
         }
 
         return result;
-    }
-
-    private Map<String, Integer> initRomanTable() {
-        Map<String, Integer> roman = new HashMap<>();
-
-        roman.put("I", 1);
-        roman.put("V", 5);
-        roman.put("X", 10);
-        roman.put("L", 50);
-        roman.put("C", 100);
-        roman.put("D", 500);
-        roman.put("M", 1000);
-
-        return roman;
     }
 }
